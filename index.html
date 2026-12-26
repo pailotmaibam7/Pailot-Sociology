@@ -235,7 +235,7 @@
           <button onclick="switchView('atoms')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-xs font-semibold border border-teal-200 dark:border-teal-800">
             + Push CA / Quote
           </button>
-          <span class="hidden xl:inline-block text-[10px] italic tracking-wide text-slate-400 dark:text-slate-500">IP owned by Piyush Kumar solely</span>
+          <span class="hidden xl:inline-block text-[10px] italic tracking-wide text-slate-400 dark:text-slate-500">IP owned by Pailot Maibam solely</span>
           <span id="topEnginePill" class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-semibold border border-blue-200 dark:border-blue-800">Heuristic Mode</span>
           <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm transition" title="Dark/Light Mode">
             <span class="theme-icon">🌙</span>
@@ -271,7 +271,7 @@
               </div>
             </div>
 
-            <!-- Fixed Slot Rows (12:30 PM - 03:00 PM [2.5h] & 05:30 PM - 07:30 PM [2.0h], or Sunday Open Mock) -->
+            <!-- Fixed Slot Rows (12:00 PM - 02:30 PM [2.5h] & 03:00 PM - 05:00 PM [2.0h], or Sunday Open Mock) -->
             <div id="v17SlotsContainer" class="space-y-2"></div>
 
             <!-- Daily Calendar History Strip (Dec 26, 2026 – Jan 31, 2027) -->
@@ -891,7 +891,7 @@
         <div class="flex items-center gap-2 min-w-0 flex-1">
           <span id="botTickerBadge" class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">Thinker Quote</span>
           <span id="botTickerText" class="text-xs font-medium truncate text-slate-700 dark:text-slate-200 fade-slide">Initializing live feed...</span>
-          <span class="shrink-0 text-[10px] italic text-slate-400 dark:text-slate-500 hidden sm:inline">Portal by Piyush Kumar</span>
+          <span class="shrink-0 text-[10px] italic text-slate-400 dark:text-slate-500 hidden sm:inline">Portal by Pailot</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="tickerPauseBtn" onclick="toggleTickerPause()" class="px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-semibold">Pause</button>
@@ -3558,7 +3558,7 @@
           });
         }
 
-        page.drawText('Piyush Economics Master Room | IP owned by Piyush Kumar solely', { x: 36, y: 26, size: 7.5, font, color: slate });
+        page.drawText('Piyush Economics Master Room | IP owned by Pailot Maibam solely', { x: 36, y: 26, size: 7.5, font, color: slate });
         const bytes = await pdfDoc.save();
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
@@ -3576,7 +3576,7 @@
        - Start: Sat, Dec 26, 2026 -> End: Sat, Jan 31, 2027 (37 days)
        - Paper II first, then Paper I, clubbing overlapping units
        - Priority-ordered unit lock (no jumping before unit completion)
-       - Fixed slots: 12:30 PM – 03:00 PM (2.5h) & 05:30 PM – 07:30 PM (2.0h)
+       - Fixed slots: 12:00 PM – 02:30 PM (2.5h) & 03:00 PM – 05:00 PM (2.0h)
          (3.5h Reading + 1.0h Writing >= 5 Qs on scheduled unit/micro-unit)
        - Sunday: Open Mock Test on those exact timings
     ============================================================ */
@@ -3721,14 +3721,14 @@
             <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <label class="flex items-center gap-2 cursor-pointer font-bold">
                 <input type="checkbox" ${dayLog.mock1 ? 'checked' : ''} onchange="toggleV17SlotCheck('${dateStr}','mock1')" />
-                <span>12:30 PM – 03:00 PM (2.5h) · Open Mock Test (Paper I/II)</span>
+                <span>12:00 PM – 02:30 PM (2.5h) · Open Mock Test (Paper I/II)</span>
               </label>
               <button type="button" onclick="startV17Countdown(150);switchView('mock')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold">Start 2.5h Timer</button>
             </div>
             <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <label class="flex items-center gap-2 cursor-pointer font-bold">
                 <input type="checkbox" ${dayLog.mock2 ? 'checked' : ''} onchange="toggleV17SlotCheck('${dateStr}','mock2')" />
-                <span>05:30 PM – 07:30 PM (2.0h) · Open Mock Review &amp; Error Log</span>
+                <span>03:00 PM – 05:00 PM (2.0h) · Open Mock Review &amp; Error Log</span>
               </label>
               <button type="button" onclick="startV17Countdown(120)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold">Start 2h Timer</button>
             </div>`;
@@ -3737,7 +3737,7 @@
             <div class="p-3 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" ${dayLog.read ? 'checked' : ''} onchange="toggleV17SlotCheck('${dateStr}','read')" />
-                <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">12:30 PM – 03:00 PM (2.5h)</span>
+                <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">12:00 PM – 02:30 PM (2.5h)</span>
                 <span class="font-bold">Reading · ${entry.unit}</span>
                 <span class="text-slate-500">+ 1.0h Clubbed Overlap (${entry.overlap})</span>
               </label>
@@ -3746,7 +3746,7 @@
             <div class="p-3 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" ${dayLog.write ? 'checked' : ''} onchange="toggleV17SlotCheck('${dateStr}','write')" />
-                <span class="font-mono font-bold text-teal-600 dark:text-teal-400">05:30 PM – 07:30 PM (2.0h)</span>
+                <span class="font-mono font-bold text-teal-600 dark:text-teal-400">03:00 PM – 05:00 PM (2.0h)</span>
                 <span class="font-bold">1.0h Reading/Notes + 1.0h Answer Writing (≥5 Qs on ${entry.unit})</span>
               </label>
               <button type="button" onclick="startV17Countdown(60);switchView('evaluator')" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-bold">1h Write Timer</button>
