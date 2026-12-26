@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Piyush Economics Master Room v17 — Zero-Fail Dual-Engine UPSC CSE 2027</title>
+  <title>Piyush Economics Master Room v17.1 — Zero-Fail Dual-Engine UPSC CSE 2027</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- jsPDF for reliable PDF downloads -->
@@ -489,7 +489,7 @@
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-base">Evaluation Report</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Calibrated UPSC Sociology Mains rubric</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Calibrated UPSC Economics Mains rubric</p>
                 </div>
                 <span id="evalScoreBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Awaiting Answer</span>
               </div>
@@ -576,7 +576,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="font-bold text-base">Smart Bulk PYQ Importer (with Subject Guardrail)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Routes every PYQ to its exact Paper, Unit &amp; Micro-unit; quarantines non-Sociology text (e.g., Statistics)</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Routes every PYQ to its exact Paper, Unit &amp; Micro-unit; quarantines off-subject text (e.g., Statistics)</p>
               </div>
               <button onclick="insertSampleImport()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Load Sample Batch</button>
             </div>
@@ -959,41 +959,27 @@
        2. PRELOADED AUTHENTIC PYQs (2026 Paper I + Curated Paper II)
     ============================================================ */
     const DEFAULT_PYQS = [
-      { id: '2026-P1-Q1a', year: 2026, paper: 'I', section: 'A', unit: 'Unit 5: Stratification and Mobility', microunit: 'Class, status, gender & intersectionality', marks: 10, wordLimit: 150, text: 'In what ways do class and caste intersect and overlap in shaping social structure?', thinkers: ['Max Weber', 'Andre Beteille', 'M.N. Srinivas'], concepts: ['Intersectionality', 'Status Group'], frequencyTier: 'High' },
-      { id: '2026-P1-Q1b', year: 2026, paper: 'I', section: 'B', unit: 'Unit 6: Works and Economic Life', microunit: 'Formal & informal work', marks: 10, wordLimit: 150, text: 'Critically examine the position of women in the informal economy.', thinkers: ['Maria Mies', 'Jan Breman'], concepts: ['Informalization', 'Care Economy'], frequencyTier: 'High' },
-      { id: '2026-P1-Q1d', year: 2026, paper: 'I', section: 'A', unit: 'Unit 1: Sociology – The Discipline', microunit: 'Scope & comparison with social sciences', marks: 10, wordLimit: 150, text: 'Although sociology, as a subject of study, overarches all disciplines in social sciences yet it maintains its distinctiveness. Comment.', thinkers: ['Emile Durkheim', 'C. Wright Mills'], concepts: ['Sui Generis', 'Sociological Imagination'], frequencyTier: 'Medium' },
-      { id: '2026-P1-Q2a', year: 2026, paper: 'I', section: 'A', unit: 'Unit 4: Sociological Thinkers', microunit: 'Karl Marx', marks: 20, wordLimit: 300, text: 'Describe the impact of capitalist mode of production on society.', thinkers: ['Karl Marx', 'Harry Braverman'], concepts: ['Mode of Production', 'Alienation'], frequencyTier: 'High' },
-      { id: '2026-P1-Q2c', year: 2026, paper: 'I', section: 'A', unit: 'Unit 3: Research Methods and Analysis', microunit: 'Qualitative & quantitative methods', marks: 10, wordLimit: 150, text: 'Data without theory is blind and theory without data is empty. Comment.', thinkers: ['Robert K. Merton', 'C. Wright Mills'], concepts: ['Middle-Range Theory', 'Empiricism'], frequencyTier: 'High' },
-      { id: '2026-P1-Q3b', year: 2026, paper: 'I', section: 'A', unit: 'Unit 2: Sociology as Science', microunit: 'Non-positivist methodologies', marks: 20, wordLimit: 300, text: 'Is interpretativism more effective than positivism in analysing social reality? Discuss.', thinkers: ['Max Weber', 'Emile Durkheim', 'Alfred Schutz'], concepts: ['Verstehen', 'Positivism'], frequencyTier: 'High' },
-      { id: '2026-P1-Q3c', year: 2026, paper: 'I', section: 'A', unit: 'Unit 4: Sociological Thinkers', microunit: 'Emile Durkheim', marks: 10, wordLimit: 150, text: 'How does Emile Durkheim conceptualize religion as a social fact? Explain.', thinkers: ['Emile Durkheim'], concepts: ['Sacred and Profane', 'Totemism'], frequencyTier: 'High' },
-      { id: '2026-P1-Q4a', year: 2026, paper: 'I', section: 'B', unit: 'Unit 7: Politics and Society', microunit: 'Sociological theories of power', marks: 20, wordLimit: 300, text: 'Elaborate major sociological theories of power. How do power elite shape the political process in modern societies?', thinkers: ['C. Wright Mills', 'Vilfredo Pareto', 'Robert Dahl'], concepts: ['Power Elite', 'Pluralism'], frequencyTier: 'High' },
-      { id: '2026-P1-Q5b', year: 2026, paper: 'I', section: 'A', unit: 'Unit 4: Sociological Thinkers', microunit: 'G.H. Mead', marks: 10, wordLimit: 150, text: 'Explain the concept of definition of the situation and its significance in sociology.', thinkers: ['W.I. Thomas', 'G.H. Mead'], concepts: ['Thomas Theorem', 'Symbolic Interactionism'], frequencyTier: 'Medium' },
-      { id: '2026-P1-Q5c', year: 2026, paper: 'I', section: 'B', unit: 'Unit 9: Systems of Kinship', microunit: 'Patriarchy & sexual division of labour', marks: 10, wordLimit: 150, text: 'In what way can the concept of patriarchal bargain be applied to the institution of marriage? Comment.', thinkers: ['Deniz Kandiyoti', 'Sylvia Walby'], concepts: ['Patriarchal Bargain', 'Agency'], frequencyTier: 'High' },
-      { id: '2026-P1-Q5d', year: 2026, paper: 'I', section: 'A', unit: 'Unit 4: Sociological Thinkers', microunit: 'Max Weber', marks: 10, wordLimit: 150, text: 'How does Max Weber’s theory of authority shape bureaucracy? Analyse.', thinkers: ['Max Weber', 'Robert K. Merton'], concepts: ['Rational-Legal Authority', 'Iron Cage'], frequencyTier: 'High' },
-      { id: '2026-P1-Q7a', year: 2026, paper: 'I', section: 'A', unit: 'Unit 3: Research Methods and Analysis', microunit: 'Qualitative & quantitative methods', marks: 20, wordLimit: 300, text: 'Compare and critically assess grounded theory with theory-driven research method in sociology.', thinkers: ['Glaser & Strauss', 'Robert K. Merton'], concepts: ['Inductive Research', 'Theoretical Saturation'], frequencyTier: 'Medium' },
-      { id: '2026-P1-Q7c', year: 2026, paper: 'I', section: 'B', unit: 'Unit 6: Works and Economic Life', microunit: 'Social organization of work', marks: 10, wordLimit: 150, text: 'Compare the social organisation of work in industrial capitalism and platform capitalism.', thinkers: ['Karl Marx', 'Nick Srnicek'], concepts: ['Gig Economy', 'Algorithmic Management'], frequencyTier: 'High' },
-      { id: '2026-P1-Q8c', year: 2026, paper: 'I', section: 'A', unit: 'Unit 5: Stratification and Mobility', microunit: 'Class, status, gender & intersectionality', marks: 10, wordLimit: 150, text: 'Discuss the significance and limitations of intersectionality in social research.', thinkers: ['Kimberle Crenshaw', 'Sharmila Rege'], concepts: ['Intersectionality', 'Dalit Feminism'], frequencyTier: 'High' },
-      // Curated Paper II PYQs
-      { id: '2025-P2-Q1a', year: 2025, paper: 'II', section: 'A', unit: 'P2 Unit 1: Perspectives on Indian Society', microunit: 'Structural functionalism (M.N. Srinivas)', marks: 10, wordLimit: 150, text: 'Distinguish between the book view and the field view in the study of Indian society.', thinkers: ['M.N. Srinivas', 'G.S. Ghurye'], concepts: ['Indology', 'Field View'], frequencyTier: 'High' },
-      { id: '2025-P2-Q2a', year: 2025, paper: 'II', section: 'A', unit: 'P2 Unit 4: Caste System', microunit: 'Perspectives: Ghurye, Srinivas, Dumont, Beteille', marks: 20, wordLimit: 300, text: 'Critically evaluate Louis Dumont’s concept of Homo Hierarchicus in the context of contemporary caste mobility.', thinkers: ['Louis Dumont', 'Andre Beteille', 'Dipankar Gupta'], concepts: ['Purity and Pollution', 'Hierarchy'], frequencyTier: 'High' },
-      { id: '2024-P2-Q3b', year: 2024, paper: 'II', section: 'A', unit: 'P2 Unit 3: Rural & Agrarian Social Structure', microunit: 'Indian village & village studies', marks: 15, wordLimit: 250, text: 'Is the Indian village a self-sufficient republic? Examine through village studies.', thinkers: ['M.N. Srinivas', 'McKim Marriott', 'Andre Beteille'], concepts: ['Dominant Caste', 'Little Community'], frequencyTier: 'High' },
-      { id: '2024-P2-Q5a', year: 2024, paper: 'II', section: 'B', unit: 'P2 Unit 11: Industrialization & Urbanization', microunit: 'Informal sector, slums & child labour', marks: 10, wordLimit: 150, text: 'Examine the sociological implications of rapid informalization of urban labour in India.', thinkers: ['Jan Breman', 'Partha Chatterjee'], concepts: ['Footloose Labour', 'Informal Sector'], frequencyTier: 'High' },
-      { id: '2025-P2-Q6a', year: 2025, paper: 'II', section: 'B', unit: 'P2 Unit 13: Social Movements in Modern India', microunit: 'Dalit & environmental movements', marks: 20, wordLimit: 300, text: 'Trace the evolution of Dalit movements in India from reformative to emancipatory politics.', thinkers: ['Gail Omvedt', 'B.R. Ambedkar', 'Vivek Kumar'], concepts: ['Identity Politics', 'Social Justice'], frequencyTier: 'High' },
-      { id: '2024-P2-Q7b', year: 2024, paper: 'II', section: 'B', unit: 'P2 Unit 12: Politics and Society in India', microunit: 'Regionalism & decentralization', marks: 15, wordLimit: 250, text: 'How has democratic decentralization reshaped traditional power structures in rural India?', thinkers: ['Rajni Kothari', 'Andre Beteille'], concepts: ['Politicization of Caste', 'Panchayati Raj'], frequencyTier: 'Medium' }
+      { id: '2025-E1-Q1a', year: 2025, paper: 'I', section: 'A', unit: 'Unit 1: Advance Micro Economics', microunit: 'Marshallian & Walrasian price determination', marks: 10, wordLimit: 150, text: 'Compare Marshallian and Walrasian approaches to price determination and stability.', thinkers: ['Alfred Marshall', 'Leon Walras'], concepts: ['Partial Equilibrium', 'General Equilibrium'], frequencyTier: 'High' },
+      { id: '2025-E1-Q1b', year: 2025, paper: 'I', section: 'A', unit: 'Unit 2: Advance Macro Economics', microunit: 'Classical & Keynesian (IS-LM) employment/income', marks: 10, wordLimit: 150, text: 'Examine the effectiveness of monetary versus fiscal policy in the IS-LM framework.', thinkers: ['J.M. Keynes', 'J.R. Hicks'], concepts: ['Liquidity Trap', 'Fiscal Multiplier'], frequencyTier: 'High' },
+      { id: '2025-E1-Q2a', year: 2025, paper: 'I', section: 'A', unit: 'Unit 3: Money-Banking and Finance', microunit: 'Demand & supply of money (Fisher, Pigou, Friedman, Keynes)', marks: 20, wordLimit: 300, text: 'Critically evaluate Friedman’s restatement of the Quantity Theory of Money vis-a-vis Keynesian liquidity preference.', thinkers: ['Milton Friedman', 'J.M. Keynes'], concepts: ['Money Multiplier', 'Inflation Targeting'], frequencyTier: 'High' },
+      { id: '2024-E1-Q3a', year: 2024, paper: 'I', section: 'B', unit: 'Unit 4: International Economics', microunit: 'Tariffs, quotas & BoP adjustments', marks: 15, wordLimit: 250, text: 'Discuss the Marshall-Lerner condition and J-curve effect in Balance of Payments adjustments.', thinkers: ['Alfred Marshall', 'Abba Lerner'], concepts: ['Terms of Trade', 'Elasticity Approach'], frequencyTier: 'High' },
+      { id: '2024-E1-Q4b', year: 2024, paper: 'I', section: 'B', unit: 'Unit 5: Growth and Development', microunit: 'Growth models (Harrod, Lewis, Balanced/Unbalanced)', marks: 20, wordLimit: 300, text: 'Compare Arthur Lewis’s dual-economy surplus labour model with balanced and unbalanced growth strategies.', thinkers: ['W. Arthur Lewis', 'Paul Rosenstein-Rodan', 'Albert Hirschman'], concepts: ['Disguised Unemployment', 'Linkage Effects'], frequencyTier: 'High' },
+      { id: '2025-E2-Q1a', year: 2025, paper: 'II', section: 'A', unit: 'P2 Unit 1: Pre-Independence Indian Economy', microunit: 'Drain theory & laissez-faire critique', marks: 10, wordLimit: 150, text: 'Critically examine the Drain Theory in colonial India and its impact on capital formation.', thinkers: ['Dadabhai Naoroji', 'R.C. Dutt'], concepts: ['Home Charges', 'Deindustrialization'], frequencyTier: 'High' },
+      { id: '2024-E2-Q2a', year: 2024, paper: 'II', section: 'A', unit: 'P2 Unit 2: Pre-Liberalization Era', microunit: 'Vakil, Gadgil & V.K.R.V. Rao', marks: 15, wordLimit: 250, text: 'Assess the contributions of V.K.R.V. Rao and D.R. Gadgil to Indian national income accounting and planning.', thinkers: ['V.K.R.V. Rao', 'D.R. Gadgil'], concepts: ['National Income', 'Planned Development'], frequencyTier: 'Medium' },
+      { id: '2025-E2-Q3b', year: 2025, paper: 'II', section: 'B', unit: 'P2 Unit 3: Post-Liberalization Era', microunit: 'Trade/IPR, convertibility, FRBM, RBI & decentralization', marks: 20, wordLimit: 300, text: 'Evaluate fiscal federalism, FRBM discipline, and RBI’s monetary policy framework in post-reform India.', thinkers: ['Y.V. Reddy', 'C. Rangarajan'], concepts: ['Fiscal Consolidation', 'Inflation Targeting'], frequencyTier: 'High' }
     ];
 
     const DEFAULT_ATOMS = [
-      { id: 'at-1', category: 'Thinker Quote', tag: 'Durkheim', text: '“Treat social facts as things.” — Emile Durkheim (Rules of Sociological Method, 1895).' },
-      { id: 'at-2', category: 'Thinker Quote', tag: 'C. Wright Mills', text: '“The sociological imagination enables us to grasp history and biography and the relations between the two within society.”' },
-      { id: 'at-3', category: 'Thinker Quote', tag: 'Max Weber', text: 'Bureaucracy risks trapping modernity inside an “Iron Cage” of instrumental rationality.' },
-      { id: 'at-4', category: 'CA / News', tag: 'Gig Economy', text: 'Platform capitalism transforms worker control into algorithmic management — link to Marxian alienation & Paper II informalization.' },
-      { id: 'at-5', category: 'Paper II Case', tag: 'Caste Census', text: 'Use Andre Beteille’s caste-class-power matrix to analyse contemporary demands for socio-economic caste enumeration.' }
+      { id: 'at-1', category: 'Thinker Quote', tag: 'Keynes', text: '“In the long run we are all dead.” — J.M. Keynes (Monetary Reform, 1923).' },
+      { id: 'at-2', category: 'Thinker Quote', tag: 'Marshall', text: '“Economics is a study of mankind in the ordinary business of life.” — Alfred Marshall.' },
+      { id: 'at-3', category: 'Paper II Case', tag: 'Monetary Policy', text: 'Link IS-LM & Taylor/MPC inflation targeting with RBI liquidity operations and fiscal consolidation.' },
+      { id: 'at-4', category: 'CA / News', tag: 'Trade & BoP', text: 'Pair Mundell-Fleming trilemma with capital account convertibility and current account resilience.' }
     ];
 
     /* ============================================================
        3. STATE & PERSISTENCE
     ============================================================ */
-    const STORAGE_KEY = 'piyush_economics_master_room_v2';
+    const STORAGE_KEY = 'piyush_economics_master_room_v4';
     const AUTH_USER = 'piyush5';
     const AUTH_PASS = 'Piyush@123';
 
@@ -1545,7 +1531,7 @@
     function runHeuristicEval(question, answer, maxMarks, unit) {
       const words = answer.trim() ? answer.trim().split(/\s+/).length : (uploadedEvalImage ? 140 : 0);
       const target = maxMarks === 10 ? 150 : maxMarks === 15 ? 250 : 300;
-      const thinkers = ['marx', 'durkheim', 'weber', 'parsons', 'merton', 'mead', 'srinivas', 'ghurye', 'beteille', 'dumont', 'desai', 'mills', 'walby', 'kandiyoti', 'rege', 'dube', 'breman', 'crenshaw', 'schutz', 'omvedt'];
+      const thinkers = ['marshall', 'walras', 'ricardo', 'kaldor', 'kalecki', 'keynes', 'friedman', 'hicks', 'pareto', 'arrow', 'sen', 'harrod', 'lewis', 'myrdal', 'kuznets', 'vakil', 'gadgil', 'rao', 'bhagwati', 'patnaik'];
       const found = thinkers.filter(t => answer.toLowerCase().includes(t));
       const hasCritique = /(however|criti|limit|on the other hand|despite|contrary|debate)/i.test(answer);
       const hasEx = /(india|example|case|report|plfs|nfhs|gig|dalit|women|village|census)/i.test(answer);
@@ -1559,14 +1545,14 @@
       const weighted10 = (sDemand * 0.25 + sThinkers * 0.25 + sConcepts * 0.2 + sStruct * 0.15 + sConc * 0.15);
       const marks = Number(((weighted10 / 10) * maxMarks * 0.88).toFixed(1));
       const pct = Math.round((marks / maxMarks) * 100);
-      const missing = ['Andre Beteille', 'M.N. Srinivas', 'Robert K. Merton', 'Sylvia Walby'].filter(x => !answer.toLowerCase().includes(x.split(' ').pop().toLowerCase())).slice(0, 3);
+      const missing = ['J.M. Keynes', 'Amartya Sen', 'Milton Friedman', 'V.K.R.V. Rao'].filter(x => !answer.toLowerCase().includes(x.split(' ').pop().toLowerCase())).slice(0, 3);
 
       const feedback = [];
       if (words < target * 0.7) feedback.push(`Underdeveloped word depth: ~${words} words vs ${target}w target.`);
-      if (found.length < 2) feedback.push(`Add 2–3 named sociological thinkers with specific works/concepts to lift marks above GS level.`);
+      if (found.length < 2) feedback.push(`Add 2–3 named economists, models, or empirical indicators (e.g., IS-LM, Marshall-Lerner, RBI/MPC, PLFS/NSSO) to lift marks above GS level.`);
       if (!hasCritique) feedback.push(`Missing counter-perspective/criticism needed for balanced UPSC evaluation.`);
       if (!hasEx) feedback.push(`Anchor theory with a contemporary Indian case study, PLFS/NFHS data, or Paper I–II bridge.`);
-      if (!feedback.length) feedback.push(`Strong sociological density! Keep intro to 2 crisp lines and add a mini flowchart.`);
+      if (!feedback.length) feedback.push(`Strong economic & analytical density! Keep intro to 2 crisp lines with a clean diagram/equation.`);
 
       return {
         marks, maxMarks, pct,
@@ -1580,7 +1566,7 @@
           { name: 'Critique & Conclusion', score: sConc }
         ],
         feedback,
-        missingThinkers: missing,
+        missingThinkers: ['A.K. Sen', 'J.M. Keynes', 'R.K.R.V. Rao'],
         atomText: `[${unit}] Core Q: ${question.slice(0, 80)}... | Cite: ${missing.slice(0, 2).join(', ')} | Add critique + Indian case study.`
       };
     }
@@ -1664,7 +1650,7 @@
             `PASS 2 (Coaching-Grade UPSC Economics Evaluator): Grade conservatively against ${maxMarks} marks (${wordLimit}w target).`,
             `Paper: ${paper} | Unit: ${unit} | Micro-unit: ${microunit}.`,
             `Question: ${question}`,
-            modelOutline ? `Reference Key-Points / Outline: ${modelOutline}` : 'Reference Key-Points: [None provided; use UPSC Sociology standards]',
+            modelOutline ? `Reference Key-Points / Outline: ${modelOutline}` : 'Reference Key-Points: [None provided; use UPSC Economics Optional standards]',
             `Legible Transcript: ${pass1.transcript || '[Unreadable scan]'}`,
             pass1.unreadableNotes ? `Legibility Warnings: ${pass1.unreadableNotes}` : '',
             'Return STRICT JSON: {"marks":0,"pct":0,"verdict":"...","directiveMatch":"...","rubrics":[{"name":"Demand & Directive","score":0},{"name":"Thinkers & Works","score":0},{"name":"Concepts & Linkage","score":0},{"name":"Structure & Flow","score":0},{"name":"Critique & Conclusion","score":0}],"marginNotes":[{"section":"Intro","note":"..."}],"feedback":["..."],"missingThinkers":["..."],"atomText":"..."}'
@@ -1898,7 +1884,7 @@
     async function callSelectedAiJson(prompt, inlineParts = []) {
       const provider = state.settings?.provider || 'gemini';
       const catalogText = JSON.stringify(buildSyllabusCatalogForAI());
-      const fullPrompt = `${prompt}\n\nOFFICIAL UPSC SOCIOLOGY SYLLABUS CATALOG (use exact paper, section, unit, microunit strings):\n${catalogText}`;
+      const fullPrompt = `${prompt}\n\nOFFICIAL UPSC ECONOMICS SYLLABUS CATALOG (use exact paper, section, unit, microunit strings):\n${catalogText}`;
 
       if (provider === 'claude' && state.settings?.claudeKey) {
         const resp = await fetch('https://api.anthropic.com/v1/messages', {
@@ -2024,8 +2010,8 @@
       const instruction = [
         'Analyze EVERY question in the attached PDFs/images and/or pasted text.',
         stripEnglishOnly ? 'STRICT ENGLISH ONLY: Remove 100% of Hindi/Devanagari/bilingual duplicates, headers, and instructions.' : 'Keep English questions.',
-        'Quarantine any non-Sociology questions (e.g., Statistics, Mathematics, unrelated subjects).',
-        'For EACH valid Sociology question, determine exact year, marks (10/15/20), paper ("I" or "II"), section ("A" or "B"), unit, microunit, thinkers[], concepts[], and frequencyTier ("High"|"Medium"|"Low") using ONLY the official syllabus catalog.',
+        'Quarantine ONLY completely unrelated non-Economics subjects (e.g., pure Zoology/Botany/History trivia); accept ALL Economics Optional questions (Micro, Macro, Money & Banking, International Trade, Growth & Development, Indian Economy, econometrics/quantitative economics).',
+        'For EACH valid Economics Optional question, determine exact year, marks (10/15/20), paper ("I" or "II"), section ("A" or "B"), unit, microunit, thinkers[], concepts[], and frequencyTier ("High"|"Medium"|"Low") using ONLY the official syllabus catalog.',
         'If a question cannot be reliably allocated, put it in "issues" instead of guessing.',
         'Return STRICT JSON: {"questions":[{"year":2025,"paper":"II","section":"A","unit":"...","microunit":"...","marks":15,"text":"...","thinkers":[],"concepts":[],"frequencyTier":"High"}],"issues":["..."]}'
       ].join(' ');
@@ -2127,7 +2113,7 @@
               body: JSON.stringify({
                 contents: [{
                   parts: [
-                    { text: 'Extract ONLY the English UPSC Sociology optional questions from this file. Strictly remove all Hindi/Devanagari text, page headers, and instructions. Format one question per line as: YEAR (MARKS): Question text.' },
+                    { text: 'Extract ONLY the English UPSC Economics Optional questions from this file. Strictly remove all Hindi/Devanagari text, page headers, and instructions. Format one question per line as: YEAR (MARKS): Question text.' },
                     { inlineData: { mimeType: mime, data: b64 } }
                   ]
                 }]
@@ -2551,7 +2537,7 @@
         @media print{button{display:none}}
       </style></head><body>
         <button onclick="window.print()" style="float:right;padding:6px 12px;font-weight:700">Print / Save PDF</button>
-        <h1>1-Page Sociology Micro-Note (Paper ${ev.paper})</h1>
+        <h1>1-Page Economics Micro-Note (Paper ${ev.paper})</h1>
         <div class="meta">${ev.unit} · ${ev.microunit || ''} · Score: ${ev.marks}/${ev.maxMarks} (${ev.pct}%)</div>
         <div class="grid">
           <div class="box"><div class="lbl">Thinkers &amp; Keywords</div><p>${thinkers}</p></div>
@@ -2723,7 +2709,7 @@
       switchView('evaluator');
       document.getElementById('evalMarks').value = '20';
       onEvalMarksChange();
-      document.getElementById('evalQuestion').value = (currentMockObject ? currentMockObject.title : 'Full 250-Mark UPSC Sociology Answer Booklet') + ' — Batch Evaluation (' + files.length + ' file(s))';
+      document.getElementById('evalQuestion').value = (currentMockObject ? currentMockObject.title : 'Full 250-Mark UPSC Economics Answer Booklet') + ' — Batch Evaluation (' + files.length + ' file(s))';
       const cnt = document.getElementById('evalFileCount');
       if (cnt) {
         cnt.classList.remove('hidden');
@@ -2881,7 +2867,7 @@
       return { url: url.replace(/\/+$/, ''), key };
     }
 
-    async function pullSociologyStateFromSupabase(silent = true) {
+    async function pullEconomicsStateFromSupabase(silent = true) {
       const { url, key } = getEffectiveSupaCreds();
       if (!url || !key) return;
       const headers = { apikey: key, Authorization: `Bearer ${key}` };
@@ -2898,7 +2884,7 @@
           saveState();
           renderTickerItem();
           if (activeView === 'atoms') renderAtoms();
-          if (!silent) showToast('Live-synced Sociology state from cloud.');
+          if (!silent) showToast('Live-synced Economics state from cloud.');
         }
       } catch (e) {}
     }
@@ -2910,7 +2896,7 @@
         return;
       }
       const addedCa = await pullCaBridgeFromSupabase(silent);
-      await pullSociologyStateFromSupabase(silent);
+      await pullEconomicsStateFromSupabase(silent);
       if (state.authenticated) {
         state.lastSyncedAt = new Date().toISOString();
         await syncOneBrainSupabase();
@@ -2922,7 +2908,7 @@
       if (addedCa > 0 && activeView === 'dashboard') renderDashboard();
     }
 
-    function connectSociologyRealtime() {
+    function connectEconomicsRealtime() {
       const { url, key } = getEffectiveSupaCreds();
       if (!url || !key || typeof WebSocket === 'undefined') return;
       try {
@@ -2949,7 +2935,7 @@
           } catch (e) {}
         };
         ws.onclose = () => {
-          setTimeout(() => { if (state.settings?.supaUrl) connectSociologyRealtime(); }, 10000);
+          setTimeout(() => { if (state.settings?.supaUrl) connectEconomicsRealtime(); }, 10000);
         };
       } catch (e) {}
     }
@@ -2958,18 +2944,18 @@
     const _origSaveAndConnectSupa = saveAndConnectSupa;
     saveAndConnectSupa = async function() {
       await _origSaveAndConnectSupa();
-      connectSociologyRealtime();
+      connectEconomicsRealtime();
     };
     const _origSyncNowFromModal = syncNowFromModal;
     syncNowFromModal = async function() {
       await _origSyncNowFromModal();
-      connectSociologyRealtime();
+      connectEconomicsRealtime();
     };
 
     // Fast 5s auto-pull + Realtime boot
     setTimeout(() => {
       liveSyncNow(true);
-      connectSociologyRealtime();
+      connectEconomicsRealtime();
     }, 800);
     setInterval(() => {
       liveSyncNow(true);
@@ -3130,7 +3116,7 @@
         model,
         temperature: 0.3,
         messages: [
-          { role: 'system', content: 'You are a strict UPSC Economics Optional examiner and syllabus allocator. Output ONLY valid JSON.' },
+          { role: 'system', content: 'You are a strict UPSC Economics Optional examiner and syllabus allocator. Accept ALL Economics and Indian Economy questions without rejecting them as non-Economics. Output ONLY valid JSON.' },
           { role: 'user', content: userContent }
         ]
       };
@@ -3152,9 +3138,9 @@
       const oKey = (state.settings?.openAiKey || '').trim();
       const overrideModel = (state.settings?.geminiModel || '').trim();
       const catalogText = JSON.stringify(buildSyllabusCatalogForAI());
-      const fullPrompt = prompt.includes('OFFICIAL UPSC SOCIOLOGY SYLLABUS CATALOG')
+      const fullPrompt = prompt.includes('OFFICIAL UPSC ECONOMICS SYLLABUS CATALOG')
         ? prompt
-        : `${prompt}\n\nOFFICIAL UPSC SOCIOLOGY SYLLABUS CATALOG (use exact paper, section, unit, microunit strings):\n${catalogText}`;
+        : `${prompt}\n\nOFFICIAL UPSC ECONOMICS SYLLABUS CATALOG (use exact paper, section, unit, microunit strings):\n${catalogText}`;
 
       const tryGemini = async () => {
         if (!gKey) { logEngine('warn', 'Gemini key missing — skipping Gemini.'); return null; }
@@ -3312,7 +3298,7 @@
         };
         let y = 795;
         page.drawRectangle({ x: 32, y: y - 6, width: 531, height: 28, color: rgb(0.11, 0.14, 0.24) });
-        page.drawText('PAILOT SOCIOLOGY MASTER ROOM — RED-PEN EVALUATED COPY', { x: 42, y: y + 4, size: 11, font: fontBold, color: rgb(1, 1, 1) });
+        page.drawText('PIYUSH ECONOMICS MASTER ROOM — RED-PEN EVALUATED COPY', { x: 42, y: y + 4, size: 11, font: fontBold, color: rgb(1, 1, 1) });
         page.drawCircle({ x: 525, y: 740, size: 36, borderColor: red, borderWidth: 2.5, color: rgb(1, 0.96, 0.96) });
         page.drawText(clean(`${ev.marks}/${ev.maxMarks}`), { x: 506, y: 742, size: 13, font: fontBold, color: red });
         page.drawText(clean(`${ev.percentage || ev.pct}%`), { x: 513, y: 726, size: 9, font: fontBold, color: red });
@@ -3497,7 +3483,7 @@
 
         // Header banner
         page.drawRectangle({ x: 28, y: 785, width: 539, height: 34, color: navy });
-        page.drawText('UPSC SOCIOLOGY EXAMINER REPORT', { x: 40, y: 798, size: 13, font: fontBold, color: rgb(1, 1, 1) });
+        page.drawText('UPSC ECONOMICS EXAMINER REPORT', { x: 40, y: 798, size: 13, font: fontBold, color: rgb(1, 1, 1) });
         page.drawText(clean(`Paper ${ev.paper} | ${ev.unit} | ${ev.directiveMatch || 'Analytical'}`), { x: 36, y: 768, size: 9, font: fontBold, color: slate });
         page.drawText(clean(`Evaluated: ${new Date(ev.createdAt || Date.now()).toLocaleDateString('en-IN')} | Piyush Economics Master Room`), { x: 36, y: 755, size: 8, font, color: slate });
 
@@ -3517,7 +3503,7 @@
         y -= 10;
 
         // 5-Pillar Rubric bars
-        page.drawText('5-PILLAR UPSC SOCIOLOGY RUBRIC', { x: 36, y, size: 8.5, font: fontBold, color: navy }); y -= 13;
+        page.drawText('5-PILLAR UPSC ECONOMICS RUBRIC', { x: 36, y, size: 8.5, font: fontBold, color: navy }); y -= 13;
         (ev.rubrics || []).forEach(r => {
           page.drawText(clean(`${r.name}: ${r.score}/10`), { x: 40, y, size: 8.2, font: fontBold, color: slate });
           page.drawRectangle({ x: 220, y: y - 1, width: 140, height: 6, color: rgb(0.90, 0.92, 0.95) });
